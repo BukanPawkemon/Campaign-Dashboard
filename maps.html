@@ -13,6 +13,7 @@
 <title>Setting Up a Map - Dalang, Campaign Dashboard User Guide</title>
 <meta name="description" content="Grid calibration, animated video maps, Fog of War setup, which image and video links work, and printing a true-scale physical map, in Dalang - Campaign Dashboard." />
 <link rel="canonical" href="https://guide.dalang.page/maps.html" />
+<link rel="alternate" type="text/plain" href="https://guide.dalang.page/llms.txt" title="Dalang Guide LLM Index" />
 <link rel="icon" type="image/png" href="favicon.png" />
 
 <meta property="og:type" content="website" />
@@ -20,25 +21,25 @@
 <meta property="og:title" content="Setting Up a Map - Dalang, Campaign Dashboard" />
 <meta property="og:description" content="Grid calibration, animated video maps, Fog of War setup, which image and video links work, and printing a true-scale physical map, in Dalang - Campaign Dashboard." />
 <meta property="og:url" content="https://guide.dalang.page/maps.html" />
-<meta property="og:image" content="https://guide.dalang.page/screenshots/01-my-campaigns.webp" />
+<meta property="og:image" content="https://guide.dalang.page/screenshots/05-map-calibration.webp" />
 <meta property="og:image:width" content="1071" />
 <meta property="og:image:height" content="604" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Setting Up a Map - Dalang, Campaign Dashboard" />
 <meta name="twitter:description" content="Grid calibration, animated video maps, Fog of War setup, which image and video links work, and printing a true-scale physical map, in Dalang - Campaign Dashboard." />
-<meta name="twitter:image" content="https://guide.dalang.page/screenshots/01-my-campaigns.webp" />
+<meta name="twitter:image" content="https://guide.dalang.page/screenshots/05-map-calibration.webp" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Spectral:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Setting Up a Map",
   "description": "Grid calibration, animated video maps, Fog of War setup, which image and video links work, and printing a true-scale physical map, in Dalang - Campaign Dashboard.",
-  "image": "https://guide.dalang.page/screenshots/01-my-campaigns.webp",
+  "image": "https://guide.dalang.page/screenshots/05-map-calibration.webp",
   "url": "https://guide.dalang.page/maps.html",
   "inLanguage": "en",
   "dateModified": "2026-09-15",
@@ -60,6 +61,60 @@
 }
 </script>
 <link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "User Guide",
+      "item": "https://guide.dalang.page/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Setting Up a Map",
+      "item": "https://guide.dalang.page/maps.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to calibrate, configure fog of war, and print a D&D battle map in Dalang",
+  "description": "Prepare a still or animated battle map in Dalang with calibrated grid squares, baseline fog of war, and 1 inch = 1 square PDF printing.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Add a map URL or local file",
+      "text": "On a location's Campaign Prep page, paste a direct image or video URL and click Load, or Browse for a file on Dalang Desktop."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Calibrate the grid",
+      "text": "Switch to Calibrate Grid and drag the brass and teal handles onto adjacent grid intersections (or nudge with arrow keys) so distances and spell radii match."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Paint baseline Fog of War",
+      "text": "In Fog of War mode, click or drag cells that should start hidden when a session begins, then Save & Close."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Export a 1-inch scale PDF (optional)",
+      "text": "Open Print mode, choose Letter, A4, Legal, Tabloid, or A3, position the page overlay, optionally include a fog sheet, and click Export PDF."
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="layout">
@@ -80,7 +135,11 @@
 
   <main>
     <h1 class="title">Setting Up a Map</h1>
-    <p class="subtitle">Preparation &middot; Setting Up a Map</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">User Guide</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span><a href="index.html#guide">Preparation</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span><span class="breadcrumb-current">Setting Up a Map</span>
+    </nav>
 
     <p>Do this before a session so you're not fumbling with grid calibration while people are waiting.</p>
     <ol>

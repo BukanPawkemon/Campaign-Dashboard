@@ -47,10 +47,12 @@
   },
   "featureList": [
     "Campaign prep: story, house rules, linked locations, NPCs, and job board",
-    "Live battle map with tokens, initiative, and fog of war",
+    "Active Campaign session hub and live battle map with tokens, initiative, and fog of war",
     "Read-only live player view, no sign-in for players",
-    "Homebrew monsters, magic items, and equipment",
-    "SRD 5.1 and 5.2 compendium",
+    "Build Player Guide HTML and print-friendly PDF handouts",
+    "Players roster with D&D Beyond character import",
+    "Floating Tray system for Dice Roller, Compendium, and Combat Log",
+    "SRD 5.1 and 5.2 compendium plus homebrew monsters, magic items, and equipment",
     "Campaign export and import between desktop and browser"
   ],
   "publisher": {
@@ -134,276 +136,743 @@
 }
 </script>
 
-<link rel="preload" as="font" type="font/woff2" href="fonts/spectral-400.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-700.woff2" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <style>
-  /* Self-hosted fonts (Google's own pre-subsetted latin woff2 builds, SIL
-     Open Font License 1.1). Served from this origin so the landing page
-     makes no third-party request, matching the app (see the main repo's
-     src/styles/fonts.css). */
-  @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/cinzel-600.woff2") format("woff2"); }
-  @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/cinzel-700.woff2") format("woff2"); }
-  @font-face { font-family: "Spectral"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/spectral-400.woff2") format("woff2"); }
-  @font-face { font-family: "Spectral"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/spectral-500.woff2") format("woff2"); }
-  @font-face { font-family: "Spectral"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/spectral-600.woff2") format("woff2"); }
   @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); }
   @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-500.woff2") format("woff2"); }
 
   :root {
     --bg: #171310;
+    --bg-elevated: #1d1713;
     --panel: #221b15;
-    --parchment: #ece0c6;
-    --parchment-dim: #a99a7d;
+    --panel-hover: #2a211a;
+    --parchment: #efe3cb;
+    --parchment-dim: #b6a789;
+    --parchment-muted: #8a7b63;
     --brass: #c9a227;
+    --brass-bright: #ddb842;
     --brass-dim: #8a712a;
     --hairline: #3a3025;
+    --hairline-strong: #4d3f31;
+    --font-display: "Lora", Georgia, serif;
+    --font-body: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--bg);
     color: var(--parchment);
-    font-family: "Spectral", Georgia, "Times New Roman", serif;
+    font-family: var(--font-body);
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.62;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--brass); }
+  a { color: var(--brass); transition: color .15s ease; }
+  a:hover { color: var(--brass-bright); }
   img { max-width: 100%; height: auto; }
+  figure { margin: 0; }
 
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .wrap-wide { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
+  /* Header: clearly separates in-page section links from external Guide & App CTA */
   header {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 30;
+    padding: 12px 0;
+    background: rgba(23, 19, 16, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  header .wrap-wide {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 0;
-    background: var(--bg);
-    border-bottom: 1px solid var(--hairline);
+    gap: 16px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand img { height: 30px; width: auto; display: block; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .brand img { height: 28px; width: auto; display: block; }
   .beta {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 10px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--brass);
     border: 1px solid var(--brass-dim);
     border-radius: 4px;
     padding: 2px 7px;
+    white-space: nowrap;
   }
-  header nav { display: flex; align-items: center; gap: 18px; }
-  header nav a {
-    font-size: 14px;
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .nav-sections {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .nav-sections a {
+    font-size: 14.5px;
+    font-weight: 500;
     color: var(--parchment-dim);
     text-decoration: none;
+    padding: 4px 2px;
+    border-bottom: 1px solid transparent;
+    transition: color .15s ease, border-color .15s ease;
   }
-  header nav a:hover { color: var(--parchment); }
-  header nav a.nav-cta {
+  .nav-sections a:hover {
+    color: var(--parchment);
+    border-bottom-color: var(--brass-dim);
+  }
+  .nav-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--hairline-strong);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  a.nav-ext {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--parchment);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--panel);
+    white-space: nowrap;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  a.nav-ext:hover {
+    border-color: var(--brass-dim);
+    color: var(--brass-bright);
+    background: var(--panel-hover);
+  }
+  a.nav-ext svg {
+    width: 13px;
+    height: 13px;
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+  a.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: var(--brass);
     color: var(--bg);
     padding: 7px 16px;
     border-radius: 5px;
-    font-family: "Cinzel", Georgia, serif;
+    font-family: var(--font-body);
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.nav-cta:hover { background: var(--brass-bright); color: var(--bg); }
+  .mobile-subnav {
+    display: none;
   }
 
-  .hero { padding: 56px 0 36px; text-align: center; }
-  .hero .logo { width: min(400px, 100%); height: auto; margin: 0 auto 22px; display: block; }
+  /* Hero: full-width pit map animated WebM (zero black bars, zero toolbars) */
+  .hero-band {
+    position: relative;
+    padding: 68px 0 58px;
+    text-align: center;
+    overflow: hidden;
+    background-color: var(--bg);
+  }
+  .hero-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(23,19,16,.78) 0%, rgba(23,19,16,.72) 52%, rgba(23,19,16,1) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero {
+    position: relative;
+    z-index: 2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg-video { display: none; }
+    .hero-band {
+      background:
+        linear-gradient(180deg, rgba(23,19,16,.78) 0%, rgba(23,19,16,.72) 52%, rgba(23,19,16,1) 100%),
+        url("screenshots/hero-pit-ambient-poster.webp") center / cover no-repeat;
+    }
+  }
+  .hero .logo {
+    width: min(350px, 85%);
+    height: auto;
+    margin: 0 auto 20px;
+    display: block;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.5));
+  }
   .hero-title {
-    font-family: "Cinzel", Georgia, serif;
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 30px;
-    line-height: 1.25;
-    max-width: 640px;
-    margin: 0 auto 18px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    max-width: 680px;
+    margin: 0 auto 16px;
     color: var(--parchment);
   }
   .lede {
     text-align: center;
-    max-width: 620px;
+    max-width: 640px;
     margin: 0 auto 16px;
     color: var(--parchment-dim);
     font-size: 18px;
   }
+  .hero .lede { color: #d8cbb2; }
 
-  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 22px; }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 26px;
+  }
   .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 220px;
-    padding: 13px 20px;
+    padding: 13px 22px;
     border-radius: 6px;
-    font-family: "Spectral", serif;
+    font-family: var(--font-body);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
     text-decoration: none;
     border: 1px solid var(--brass);
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
   }
   .btn-primary { background: var(--brass); color: var(--bg); }
-  .btn-secondary { background: transparent; color: var(--brass); }
-  .cta-note { text-align: center; font-size: 14px; color: var(--parchment-dim); margin: 14px 0 0; }
-
-  figure { margin: 0; }
-  .shot {
-    margin: 36px auto 0;
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--panel);
-  }
-  .shot img { display: block; width: 100%; height: auto; }
-  figcaption {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    color: var(--parchment-dim);
+  .btn-primary:hover { background: var(--brass-bright); color: var(--bg); }
+  .btn-secondary { background: rgba(23, 19, 16, 0.72); color: var(--brass); }
+  .btn-secondary:hover { background: rgba(34, 27, 21, 0.95); color: var(--brass-bright); }
+  .cta-note {
     text-align: center;
-    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--parchment-muted);
+    margin: 14px 0 0;
   }
 
-  section { padding: 46px 0; border-top: 1px solid var(--hairline); }
+  /* Section chrome */
+  .section-head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 30px;
+  }
+  .section-head h2,
   section > h2 {
-    font-family: "Cinzel", Georgia, serif;
-    font-weight: 600;
-    font-size: 24px;
-    margin: 0 0 24px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.24;
+    margin: 0 0 10px;
     color: var(--parchment);
     text-align: center;
   }
+  .section-head .lede { margin-bottom: 0; }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+  /* Showcase: Peek Carousel (Prev & Next partially shown) */
+  .showcase-band {
+    background: var(--bg-elevated);
+    padding: 58px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    overflow: hidden;
   }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 18px;
+  .peek-shell {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .peek-viewport {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    padding: 8px 0 12px;
+  }
+  .peek-track {
     display: flex;
-    flex-direction: column;
+    gap: 24px;
+    transition: transform .42s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
   }
-  .card h3 {
-    font-family: "Cinzel", Georgia, serif;
-    font-weight: 600;
-    font-size: 14px;
-    margin: 0 0 8px;
-    color: var(--brass);
+  .peek-track.is-snapping,
+  .peek-track.is-snapping .peek-slide {
+    transition: none !important;
   }
-  .card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--parchment-dim); }
-
-  .feature {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 34px;
-    align-items: center;
-    margin: 38px 0;
+  .peek-slide {
+    flex: 0 0 min(780px, 84vw);
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 0.36;
+    transform: scale(0.94);
+    transition: opacity .32s ease, transform .32s ease, border-color .32s ease;
+    cursor: pointer;
   }
-  .feature.reverse .feature-text { order: 2; }
-  .feature h3 {
-    font-family: "Cinzel", Georgia, serif;
-    font-weight: 600;
-    font-size: 21px;
-    margin: 0 0 12px;
+  .peek-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    border-color: var(--brass-dim);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+    cursor: default;
+  }
+  .peek-slide img,
+  .peek-slide video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    display: block;
+    background: #14100d;
+  }
+  .peek-caption {
+    padding: 15px 20px;
+    border-top: 1px solid var(--hairline);
+    background: var(--panel);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  .peek-caption strong {
+    font-family: var(--font-display);
+    font-size: 17px;
     color: var(--parchment);
   }
-  .feature p { margin: 0; color: var(--parchment-dim); }
-  .feature figure { border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; background: var(--panel); }
-  .feature figure img { display: block; width: 100%; height: auto; }
+  .peek-caption span {
+    font-size: 14.5px;
+    color: var(--parchment-dim);
+  }
+  .peek-controls {
+    max-width: 780px;
+    margin: 14px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .peek-nav-btns { display: flex; gap: 8px; }
+  .peek-btn {
+    background: var(--panel);
+    border: 1px solid var(--hairline-strong);
+    color: var(--parchment);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .peek-btn:hover { border-color: var(--brass); color: var(--brass-bright); }
+  .peek-dots { display: flex; gap: 8px; align-items: center; }
+  .peek-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    background: var(--hairline-strong);
+    cursor: pointer;
+    transition: width .2s ease, background .2s ease;
+  }
+  .peek-dot.is-active { width: 26px; background: var(--brass); }
+  #tab-active:focus-visible ~ .tab-labels label[for="tab-active"],
+  #tab-live:focus-visible ~ .tab-labels label[for="tab-live"],
+  #tab-prep:focus-visible ~ .tab-labels label[for="tab-prep"],
+  #tab-jobs:focus-visible ~ .tab-labels label[for="tab-jobs"] {
+    outline: 2px solid var(--brass); outline-offset: 2px;
+  }
 
+  /* Side-by-side DM + Player view inside the Live Battle Map tab */
+  .dual-shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--hairline);
+  }
+  .dual-shot { position: relative; background: var(--bg); }
+  .dual-shot img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  .shot-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    background: rgba(23, 19, 16, 0.88);
+    border: 1px solid var(--brass-dim);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+
+  section.band { padding: 54px 0; border-top: 1px solid var(--hairline); }
+
+  /* Editions */
   .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .edition {
     background: var(--panel);
     border: 1px solid var(--hairline);
     border-radius: 8px;
-    padding: 24px;
+    padding: 26px;
     display: flex;
     flex-direction: column;
   }
-  .edition-name { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; min-height: 44px; }
-  .edition-logo { height: 44px; width: auto; display: block; }
-  .edition-desc { flex: 1; margin: 0 0 18px; color: var(--parchment-dim); font-size: 15px; line-height: 1.55; }
-  .edition-note { margin: 12px 0 0; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--parchment-dim); }
-  .edition .itch-button,
-  .edition .cta-button-primary { align-self: stretch; }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .box {
-    background: var(--panel);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 20px 22px;
-  }
-  .box h3 {
-    font-family: "Cinzel", Georgia, serif;
-    font-weight: 600;
-    font-size: 16px;
-    margin: 0 0 12px;
+  .edition.edition-featured { border-color: var(--brass-dim); }
+  .edition-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; min-height: 44px; }
+  .edition-logo { height: 42px; width: auto; display: block; }
+  .edition-desc { flex: 1; margin: 0 0 16px; color: var(--parchment-dim); font-size: 15.5px; line-height: 1.6; }
+  .edition-points {
+    list-style: disc;
+    padding-left: 18px;
+    margin: 0 0 20px;
     color: var(--parchment);
+    font-size: 15px;
   }
-  .box p { margin: 0; color: var(--parchment-dim); font-size: 15px; }
-  ul.plain { padding-left: 20px; margin: 0; }
-  ul.plain li { margin: 6px 0; color: var(--parchment-dim); font-size: 15px; }
+  .edition-points li { margin: 5px 0; }
+  .edition-note { margin: 12px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--parchment-muted); text-align: center; }
 
-  /* Edition-card buttons. Same size, weight, and case as the guide's
-     editions block (Cinzel 600, 15px), so the two cards read as a pair. */
   .cta-button-primary,
   .itch-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-family: "Cinzel", Georgia, serif;
-    font-weight: 600;
-    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 15.5px;
     text-decoration: none;
     padding: 12px 18px;
     border-radius: 5px;
   }
   .cta-button-primary { background: var(--brass); color: var(--bg); }
-  .cta-button-primary:hover { filter: brightness(1.08); }
+  .cta-button-primary:hover { background: var(--brass-bright); color: var(--bg); }
   .itch-button { background: #ffeef0; color: #c1272d; }
-  .itch-button:hover { background: #ffd9dc; }
+  .itch-button:hover { background: #ffd9dc; color: #a71e23; }
   .itch-button img { display: block; }
 
-  .compare-wrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 8px; }
-  table.compare-mini {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 520px;
-    font-size: 14px;
+  /* Toolkit Grid (distinct from Showcase) */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
   }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color .15s ease, transform .15s ease;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .card:hover { border-color: var(--brass); transform: translateY(-2px); }
+  .card:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .card-thumb {
+    margin: -18px -18px 15px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .card-thumb.thumb-contain img { object-fit: contain; object-position: center; background: #171310; }
+  .card-thumb-logos { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 14px; }
+  .card-thumb-logos img { width: auto; height: 34px; object-fit: contain; }
+  .card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16.5px;
+    margin: 0 0 8px;
+    color: var(--brass);
+  }
+  .card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--parchment-dim); }
+  .card-inspect {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--parchment-muted);
+    transition: color .15s ease;
+  }
+  .card:hover .card-inspect { color: var(--brass); }
+
+  /* Toolkit Detail Modal */
+  dialog.toolkit-modal {
+    padding: 0;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--parchment);
+    width: min(920px, calc(100vw - 32px));
+    max-height: calc(100vh - 36px);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    overflow: hidden;
+  }
+  dialog.toolkit-modal::backdrop {
+    background: rgba(12, 10, 8, 0.82);
+    backdrop-filter: blur(4px);
+  }
+  .modal-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 36px);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--bg-elevated);
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--parchment);
+  }
+  .modal-close {
+    background: transparent;
+    border: 1px solid var(--hairline-strong);
+    color: var(--parchment-dim);
+    border-radius: 5px;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { border-color: var(--brass); color: var(--parchment); }
+  .modal-media {
+    background: #14100d;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 60vh;
+    overflow: hidden;
+  }
+  .modal-media img {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    display: block;
+  }
+  .modal-body {
+    padding: 18px 22px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .modal-body p {
+    margin: 0;
+    flex: 1 1 380px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--parchment-dim);
+  }
+  .modal-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brass);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .modal-doc-btn:hover { background: var(--brass-bright); color: var(--bg); }
+
+  .guide-banner {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .guide-banner p { margin: 0; color: var(--parchment-dim); font-size: 15.5px; }
+  .guide-banner strong { color: var(--parchment); }
+  .guide-banner a.guide-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 5px;
+    border: 1px solid var(--brass);
+    color: var(--brass);
+    font-weight: 600;
+    font-size: 14.5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .guide-banner a.guide-btn:hover { background: var(--brass); color: var(--bg); }
+
+  /* Comparison Table with subtle Antaboga mark watermark */
+  .compare-wrap {
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    background: var(--bg-elevated);
+  }
+  .compare-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("dalang-mark.png") center 58% / 230px auto no-repeat;
+    opacity: 0.055;
+    pointer-events: none;
+    z-index: 0;
+  }
+  table.compare-mini {
+    position: relative;
+    z-index: 1;
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+    min-width: 600px;
+    font-size: 15px;
+  }
+  table.compare-mini col.col-label { width: 28%; }
+  table.compare-mini col.col-tool { width: 24%; }
   table.compare-mini th,
   table.compare-mini td {
     text-align: left;
-    padding: 11px 15px;
+    padding: 12px 16px;
     border-bottom: 1px solid var(--hairline);
     vertical-align: top;
     color: var(--parchment-dim);
   }
   table.compare-mini thead th {
-    font-family: "Cinzel", Georgia, serif;
-    font-size: 12px;
-    color: var(--brass);
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--parchment);
     background: var(--panel);
   }
+  table.compare-mini thead th.col-dalang {
+    color: var(--brass-bright);
+    background: rgba(201, 162, 39, 0.10);
+    border-bottom-color: var(--brass-dim);
+  }
   table.compare-mini tbody th {
-    font-family: "Spectral", Georgia, serif;
     font-weight: 600;
     color: var(--parchment);
   }
   table.compare-mini tbody tr:last-child th,
   table.compare-mini tbody tr:last-child td { border-bottom: 0; }
-  table.compare-mini td.dalang { color: var(--parchment); }
-  .compare-cta { text-align: center; margin: 22px 0 0; font-size: 15px; color: var(--parchment-dim); }
+  table.compare-mini td.dalang {
+    color: var(--parchment);
+    font-weight: 600;
+    background: rgba(201, 162, 39, 0.04);
+  }
+  .compare-cta { text-align: center; margin: 20px 0 0; font-size: 15px; color: var(--parchment-dim); }
 
+  /* Free Plan / Beta */
+  .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 22px 24px;
+  }
+  .box h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    margin: 0 0 14px;
+    color: var(--parchment);
+  }
+  .box p { margin: 0; color: var(--parchment-dim); font-size: 15.5px; line-height: 1.6; }
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cap-stat {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .cap-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--brass);
+    line-height: 1.2;
+  }
+  .cap-stat span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--parchment-dim);
+  }
+  ul.plain { padding-left: 18px; margin: 0; }
+  ul.plain li { margin: 5px 0; color: var(--parchment-dim); font-size: 15px; }
+
+  /* FAQ */
   .faq { max-width: 760px; margin: 0 auto; }
   .faq details {
     border-top: 1px solid var(--hairline);
@@ -412,297 +881,530 @@
   .faq details:last-child { border-bottom: 1px solid var(--hairline); }
   .faq summary {
     cursor: pointer;
-    font-family: "Cinzel", Georgia, serif;
-    font-size: 16px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16.5px;
     color: var(--parchment);
   }
-  .faq details p { margin: 10px 0 0; color: var(--parchment-dim); font-size: 15px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 17px;
+    color: var(--brass);
+    flex-shrink: 0;
+  }
+  .faq details[open] summary::after { content: "-"; }
+  .faq details p { margin: 10px 0 0; color: var(--parchment-dim); font-size: 15.5px; }
 
-  .close { text-align: center; }
-  .close h2 { border: 0; }
+  .close {
+    position: relative;
+    text-align: center;
+    background:
+      linear-gradient(180deg, rgba(23,19,16,.93) 0%, rgba(23,19,16,.80) 50%, rgba(23,19,16,.96) 100%),
+      url("screenshots/close-maps-bg.webp") center / cover no-repeat;
+    background-color: var(--bg);
+  }
 
+  /* Footer */
   footer {
-    padding: 30px 0 48px;
+    background: var(--panel);
     border-top: 1px solid var(--hairline);
-    font-size: 14px;
+    padding: 30px 0 24px;
+    font-size: 14.5px;
     color: var(--parchment-dim);
     text-align: center;
   }
-  footer a { color: var(--parchment-dim); }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+  }
+  footer a { color: var(--parchment-dim); text-decoration: none; }
   footer a:hover { color: var(--parchment); }
+  .footer-copyright { margin: 14px 0 0; font-size: 12px; color: var(--parchment-muted); }
 
-  @media (max-width: 780px) {
+  @media (max-width: 900px) {
+    .peek-shell { padding: 0 12px; }
+    .peek-track { gap: 14px; }
+  }
+  @media (max-width: 820px) {
     .grid { grid-template-columns: 1fr 1fr; }
     .split { grid-template-columns: 1fr; }
     .editions { grid-template-columns: 1fr; }
-    .feature { grid-template-columns: 1fr; gap: 18px; }
-    .feature.reverse .feature-text { order: 0; }
+    .dual-shots { grid-template-columns: 1fr; }
+    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-sections, .nav-divider { display: none; }
+    .mobile-subnav {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 8px 24px 0;
+      margin-top: 8px;
+      border-top: 1px solid var(--hairline);
+      scrollbar-width: none;
+    }
+    .mobile-subnav::-webkit-scrollbar { display: none; }
+    .mobile-subnav a {
+      font-size: 13.5px;
+      color: var(--parchment-dim);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mobile-subnav a:hover { color: var(--parchment); }
   }
-  @media (max-width: 460px) {
+  @media (max-width: 520px) {
+    .wrap-wide { padding: 0 14px; }
+    .beta { display: none; }
+    .nav-actions { gap: 6px; }
+    a.nav-ext { padding: 5px 9px; font-size: 13px; }
+    a.nav-cta { padding: 6px 12px; font-size: 13px; }
+    .mobile-subnav { padding: 8px 14px 0; }
     .grid { grid-template-columns: 1fr; }
-    header nav a:first-child { margin-left: 0; }
     .btn { width: 100%; min-width: 0; }
+    .hero-band { padding: 50px 0 44px; }
+    section.band, .showcase-band { padding: 44px 0; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
   <header>
-    <span class="brand">
-      <img src="dalang-wordmark.svg" alt="Dalang" />
-    </span>
-    <nav>
-      <a href="https://guide.dalang.page/">Guide</a>
-      <a class="nav-cta" href="https://app.dalang.page">Sign in</a>
+    <div class="wrap-wide">
+      <a class="brand" href="#top" aria-label="Dalang home">
+        <img src="dalang-wordmark.svg" alt="Dalang" />
+        <span class="beta">Web Beta</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav-sections" aria-label="Page sections">
+          <a href="#showcase">Workflow</a>
+          <a href="#features">Toolkit</a>
+          <a href="#editions">Editions</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <div class="nav-actions">
+          <a class="nav-ext" href="https://guide.dalang.page/" target="_blank" rel="noopener">
+            User Guide
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7"/><path d="M13 3L5 11"/></svg>
+          </a>
+          <a class="nav-cta" href="https://app.dalang.page">Open App</a>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-subnav" aria-label="Page sections">
+      <a href="#showcase">Workflow</a>
+      <a href="#features">Toolkit</a>
+      <a href="#different">Compare</a>
+      <a href="#editions">Editions</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </header>
 
-  <div class="hero">
-    <img class="logo" src="dalang-logo.svg" alt="Dalang" width="914" height="343" fetchpriority="high" decoding="async" />
+  <section id="top" class="hero-band">
+    <video class="hero-bg-video" autoplay loop muted playsinline preload="auto" poster="screenshots/hero-pit-ambient-poster.webp" aria-hidden="true">
+      <source src="videos/hero-pit-ambient.webm" type="video/webm" />
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero">
+      <img class="logo" src="dalang-logo.svg" alt="Dalang" width="914" height="343" fetchpriority="high" decoding="async" />
 
-    <h1 class="hero-title">Prep and run your D&amp;D campaign</h1>
+      <h1 class="hero-title">Prepare and run your D&amp;D campaign in one place</h1>
 
-    <p class="lede">Dalang is a D&amp;D campaign manager for Dungeon Masters: the world and house rules, locations, NPCs, and a job board, plus a live battle map for the session and a read-only link that shows your players the current scene. It runs on your desktop, and now in your browser.</p>
+      <p class="lede">Dalang is a campaign manager for Dungeon Masters: world notes, house rules, linked locations, NPCs, and a job board, paired with an Active Campaign hub, a live battle map, and a read-only link for your players.</p>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://app.dalang.page">Try Dalang Web, free</a>
-      <a class="btn btn-secondary" href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">Get Dalang Desktop</a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://app.dalang.page">Create a free account</a>
+        <a class="btn btn-secondary" href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">Get Dalang Desktop</a>
+      </div>
+      <p class="cta-note">Dalang Web is free during the beta. Dalang Desktop is free, pay what you want.</p>
     </div>
-    <p class="cta-note">Dalang Web is free during the beta. Dalang Desktop is free, pay what you want.</p>
+  </section>
 
-    <figure class="shot">
-      <img src="screenshots/01-my-campaigns-hero.png" width="1030" height="470" alt="The My Campaigns screen with a few campaign cards" />
-    </figure>
-    <figcaption>My Campaigns, the screen you land on.</figcaption>
-  </div>
+  <section id="showcase" class="showcase-band">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <h2>From prep to the table</h2>
+        <p class="lede">Four core views for running a campaign. Slide or click any card to inspect.</p>
+      </div>
+    </div>
 
-  <section>
-    <h2>Desktop or browser</h2>
-    <p class="lede">Both build the same campaign in the same file format. Start with either, a campaign moves between them in both directions.</p>
-    <div class="editions">
-      <div class="edition">
-        <div class="edition-name">
-          <img class="edition-logo" src="dalang-web.svg" alt="Dalang Web" width="348" height="189" />
-          <span class="beta">Public beta</span>
+    <div class="peek-shell" tabindex="0" aria-label="Dalang feature carousel">
+      <div class="peek-viewport" id="peek-viewport">
+        <div class="peek-track" id="peek-track">
+          <figure class="peek-slide is-active" data-idx="0">
+            <img src="screenshots/web-active-campaign.png" alt="Dalang Active Campaign hub showing current location, party present, and fight status" />
+            <figcaption class="peek-caption">
+              <strong>Active Campaign</strong>
+              <span>Switch the party's current location, check who is present, and launch prepared encounters in one click.</span>
+            </figcaption>
+          </figure>
+          <figure class="peek-slide" data-idx="1">
+            <video autoplay loop muted playsinline preload="metadata" poster="screenshots/web-battle-map.png" aria-label="30-second live battle map highlight showing DM screen in front and read-only Player Link updating live across 8 combat steps">
+              <source src="videos/live-battle-sync.webm" type="video/webm" />
+            </video>
+            <figcaption class="peek-caption">
+              <strong>Live Battle Map &amp; Player View</strong>
+              <span>Run Move, Fog, Point, Draw, and Intel tools on your DM screen while the read-only Player Link updates live.</span>
+            </figcaption>
+          </figure>
+          <figure class="peek-slide" data-idx="2">
+            <img src="screenshots/web-campaign-prep-tree.png" alt="Dalang Campaign Prep location tree with nested sub-locations" loading="lazy" />
+            <figcaption class="peek-caption">
+              <strong>Campaign Prep</strong>
+              <span>Build a location hierarchy with read-aloud text, encounters, treasure, and private DM notes on each.</span>
+            </figcaption>
+          </figure>
+          <figure class="peek-slide" data-idx="3">
+            <img src="screenshots/web-job-board.png" alt="Dalang Job Board quest card grid with status and location filters" loading="lazy" />
+            <figcaption class="peek-caption">
+              <strong>Job Board / Quest</strong>
+              <span>Track active, completed, and available jobs as pinned notice cards linked to locations and quest givers.</span>
+            </figcaption>
+          </figure>
         </div>
-        <p class="edition-desc">The newer browser version. Nothing to install: make a free account and start in under a minute. Your campaigns are saved to your account, so you can prep from any computer and your players always open the same live link.</p>
-        <a class="cta-button-primary" href="https://app.dalang.page">Create a free account</a>
-        <p class="edition-note">Free during the beta.</p>
       </div>
-      <div class="edition">
-        <div class="edition-name">
-          <img class="edition-logo" src="dalang-desktop.svg" alt="Dalang Desktop" width="348" height="189" />
+
+      <div class="peek-controls">
+        <div class="peek-dots" id="peek-dots">
+          <button type="button" class="peek-dot is-active" data-idx="0" aria-label="Slide 1: Active Campaign"></button>
+          <button type="button" class="peek-dot" data-idx="1" aria-label="Slide 2: Live Battle Map &amp; Player View"></button>
+          <button type="button" class="peek-dot" data-idx="2" aria-label="Slide 3: Campaign Prep"></button>
+          <button type="button" class="peek-dot" data-idx="3" aria-label="Slide 4: Job Board / Quest"></button>
         </div>
-        <p class="edition-desc">Where Dalang started, and still the core version. Runs on your Windows machine with no account and no limits, keeps everything in a local file, and works with no internet at all.</p>
-        <a class="itch-button" href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">
-          <img src="itchio-icon.png" alt="" width="20" height="20" />
-          Get Dalang on itch.io
-        </a>
-        <p class="edition-note">Free, pay what you want.</p>
+        <div class="peek-nav-btns">
+          <button type="button" class="peek-btn" id="peek-prev">&larr; Prev</button>
+          <button type="button" class="peek-btn" id="peek-next">Next &rarr;</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>What you get</h2>
-    <p class="lede">Every version of Dalang does all of this.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Prep your world</h3>
-        <p>Story and house rules, a location hierarchy with encounters and treasure, an NPC table, and a job board. The pieces reference each other, so an NPC knows where it is and a job knows who gives it.</p>
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>More in the toolkit</h2>
+        <p class="lede">Beyond the session hub and map, Dalang handles handouts, party rosters, reference trays, and campaign backups. Click any card for a closer look.</p>
       </div>
-      <div class="card">
-        <h3>Run the session</h3>
-        <p>An Active Campaign view for the current scene, a live battle map with tokens, initiative, and fog of war, a ruler and pings, a dice roller, and the full SRD compendium a click away.</p>
+      <div class="grid">
+        <button type="button" class="card"
+          data-title="My Campaigns &amp; Library"
+          data-img="screenshots/web-my-campaigns-zoomed.png"
+          data-alt="My Campaigns ledger showing Guild Founding campaign card"
+          data-desc="Manage multiple campaigns from the Campaign Ledger, save finished adventures to your Library to start new campaigns from them later, and keep a permanent Event Log filterable by location."
+          data-doc-url="https://guide.dalang.page/event-log.html"
+          data-doc-label="Read Event Log &amp; Library docs">
+          <div class="card-thumb thumb-contain"><img src="screenshots/web-my-campaigns-zoomed.png" alt="My Campaigns ledger showing Guild Founding campaign card" loading="lazy" /></div>
+          <h3>My Campaigns &amp; Library</h3>
+          <p>Manage multiple campaigns, save finished adventures to your Library for reuse, and keep a permanent Event Log filterable by location.</p>
+          <span class="card-inspect">Click to inspect &rarr;</span>
+        </button>
+
+        <button type="button" class="card"
+          data-title="Players &amp; D&amp;D Beyond Import"
+          data-img="screenshots/web-players.png"
+          data-alt="Players roster showing party character cards with fantasy portraits"
+          data-desc="A tarot-card party roster with portraits, AC, passive Perception, Investigation, and Insight, and auto-calculated ability modifiers and saving throws. Paste a public D&amp;D Beyond character URL to import stats, portrait, and narrative hooks in one click."
+          data-doc-url="https://guide.dalang.page/players.html"
+          data-doc-label="Read Players docs">
+          <div class="card-thumb"><img src="screenshots/web-players.png" alt="Players roster showing party character cards with fantasy portraits" loading="lazy" /></div>
+          <h3>Players &amp; D&amp;D Beyond Import</h3>
+          <p>A party roster with portraits, AC, passive skills, and auto-calculated saving throws, plus one-click D&amp;D Beyond character import.</p>
+          <span class="card-inspect">Click to inspect &rarr;</span>
+        </button>
+
+        <button type="button" class="card"
+          data-title="SRD 5.1 &amp; 5.2 Compendium + Homebrew"
+          data-img="screenshots/web-compendium.png"
+          data-alt="SRD compendium showing Adult Black Dragon stat block"
+          data-desc="Browse and search the System Reference Document (both 2014 and 2024 releases) for monsters, spells, conditions, equipment, and magic items during prep or mid-session, or create and manage your own custom homebrew monsters, magic items, and equipment."
+          data-doc-url="https://guide.dalang.page/compendium.html"
+          data-doc-label="Read Compendium &amp; Homebrew docs">
+          <div class="card-thumb"><img src="screenshots/web-compendium.png" alt="SRD compendium showing Adult Black Dragon stat block" loading="lazy" /></div>
+          <h3>SRD 5.1 &amp; 5.2 Compendium + Homebrew</h3>
+          <p>Search 2014 and 2024 SRD monsters, spells, and items during prep or combat, or add your own custom homebrew entries.</p>
+          <span class="card-inspect">Click to inspect &rarr;</span>
+        </button>
+
+        <button type="button" class="card"
+          data-title="Floating Tray System"
+          data-img="screenshots/web-trays-combo.png"
+          data-alt="Floating Dice Tray, Combat Log Tray, and Initiative Tray shown side by side"
+          data-desc="Open the Dice Roller, Combat Log, Initiative, or Compendium as floating trays over whatever screen you are on. Build dice pools, jot quick combat notes, track HP and turn order, and toggle whether rolls broadcast to the Player Link."
+          data-doc-url="https://guide.dalang.page/dice-roller.html"
+          data-doc-label="Read Tray System docs">
+          <div class="card-thumb thumb-contain"><img src="screenshots/web-trays-combo.png" alt="Floating Dice Tray, Combat Log Tray, and Initiative Tray side by side" loading="lazy" /></div>
+          <h3>Floating Tray System</h3>
+          <p>Open the Dice Roller, Combat Log, or Initiative as floating trays over any running screen without losing your place.</p>
+          <span class="card-inspect">Click to inspect &rarr;</span>
+        </button>
+
+        <button type="button" class="card"
+          data-title="Build Player Guide"
+          data-img="screenshots/web-player-guide.png"
+          data-alt="Build Player Guide modal with export checklist and live preview"
+          data-desc="Pick exactly which Story sections, Gameplay rules, Locations, NPCs, and Quests to share. Preview the handout live, choose Long Scroll or Tabbed layout, and export a standalone HTML file or print-friendly PDF. DM Notes, Encounters, Treasure, Maps, and NPC Secrets are never included."
+          data-doc-url="https://guide.dalang.page/player-guide.html"
+          data-doc-label="Read Player Guide docs">
+          <div class="card-thumb"><img src="screenshots/web-player-guide.png" alt="Build Player Guide modal with export checklist and live preview" loading="lazy" /></div>
+          <h3>Build Player Guide</h3>
+          <p>Pick which Story sections, Locations, NPCs, and Quests to share, preview live, and export a standalone HTML or print-friendly PDF handout.</p>
+          <span class="card-inspect">Click to inspect &rarr;</span>
+        </button>
+
+        <button type="button" class="card"
+          data-title="Print Maps for the Table"
+          data-img="screenshots/web-print-maps-combo.png"
+          data-alt="Dalang Print Mode A4 setup alongside a real printed A4 battle map measured with an inch ruler"
+          data-desc="Calibrate any map grid with two drag handles, pick Letter, A4, Legal, Tabloid, or A3 in Print Mode, and export a true physical-scale PDF where 1 grid square prints at 1 inch on paper, with an optional fog overlay sheet for offline play."
+          data-doc-url="https://guide.dalang.page/maps.html"
+          data-doc-label="Read Map &amp; Print docs">
+          <div class="card-thumb thumb-contain"><img src="screenshots/web-print-maps-combo.png" alt="Print Mode A4 setup and real A4 paper print measured at 1 inch per square" loading="lazy" /></div>
+          <h3>Print Maps for the Table</h3>
+          <p>Calibrate the grid, export a PDF, and print any battle map at true 1 inch = 1 square scale on real paper.</p>
+          <span class="card-inspect">Click to inspect &rarr;</span>
+        </button>
       </div>
-      <div class="card">
-        <h3>A live view for players</h3>
-        <p>One read-only link you share wherever your group talks. It shows the current location, the active jobs, and who is present, and during a fight the battle map, dice rolls, and your pings and drawings. Never your DM notes, secrets, or treasure.</p>
-      </div>
-      <div class="card">
-        <h3>Homebrew and a Library</h3>
-        <p>Add your own monsters, magic items, and equipment. Save a finished adventure to your Library and start new campaigns from it.</p>
-      </div>
-      <div class="card">
-        <h3>Moves between desktop and browser</h3>
-        <p>Export a whole campaign to a file and open it in the other version, or bring one back. Either direction, nothing is lost.</p>
-      </div>
-      <div class="card">
-        <h3>Yours, wherever you work</h3>
-        <p>Dalang Web saves your campaigns to your account, so you can pick them up from any browser. Dalang Desktop keeps them in one local file on your machine, fully offline.</p>
+
+      <div class="guide-banner">
+        <p><strong>Want the full walkthrough?</strong> Every screen, keyboard shortcut (<code>Ctrl+K</code>), and workflow is documented in the User Guide.</p>
+        <a class="guide-btn" href="https://guide.dalang.page/">Explore guide.dalang.page &rarr;</a>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>A closer look</h2>
-
-    <div class="feature">
-      <div class="feature-text">
-        <h3>Prep that connects</h3>
-        <p>Build a location tree with encounters, treasure, and DM notes on each. Assign NPCs to places, hang jobs off the NPCs who give them, and set read-aloud text for when the party arrives. Nothing is a loose string of text you have to keep in sync by hand.</p>
+  <dialog id="toolkit-modal" class="toolkit-modal" aria-labelledby="toolkit-modal-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h3 id="toolkit-modal-title">Feature</h3>
+        <button type="button" class="modal-close" id="toolkit-modal-close" aria-label="Close modal">&times;</button>
       </div>
-      <figure>
-        <img src="screenshots/16-campaign-prep-list.png" width="1920" height="1009" alt="The Campaign Prep location list with nested sub-locations" />
-      </figure>
-    </div>
-
-    <div class="feature reverse">
-      <div class="feature-text">
-        <h3>Run a live battle map</h3>
-        <p>Calibrate a map image to a grid, drop tokens, roll initiative, and paint fog of war as the party explores. A ruler, pings, and freehand drawing are one click away, and every monster's stat block is right there when you need it.</p>
+      <div class="modal-media">
+        <img id="toolkit-modal-img" src="" alt="" />
       </div>
-      <figure>
-        <img src="screenshots/08-combat-token-popup.png" width="1150" height="685" alt="A live battle map mid-combat with a token's quick-action popup open" />
-      </figure>
-    </div>
-
-    <div class="feature">
-      <div class="feature-text">
-        <h3>Your players see the scene, live</h3>
-        <p>Generate one link and share it. Players open it in any browser, no sign-in, and see the current location, the active jobs, and during a fight the battle map, the dice, and your pings, updating on its own. They never see what you have not shown them.</p>
+      <div class="modal-body">
+        <p id="toolkit-modal-desc"></p>
+        <a id="toolkit-modal-doc" class="modal-doc-btn" href="https://guide.dalang.page/" target="_blank" rel="noopener">Read docs &rarr;</a>
       </div>
-      <figure>
-        <img src="screenshots/10-player-window.png" width="984" height="661" alt="The player view showing the live battle map with a LIVE badge" />
-      </figure>
     </div>
-  </section>
+  </dialog>
 
-  <section id="different">
-    <h2>How Dalang is different</h2>
-    <p class="lede">Most D&amp;D tools are either a virtual tabletop or a worldbuilding wiki. Dalang is a campaign manager that sits between them: connected prep, a light live battle map, and a one-link player view, local-first and free.</p>
-    <div class="compare-wrap">
-      <table class="compare-mini">
-        <thead>
-          <tr>
-            <th scope="col">&nbsp;</th>
-            <th scope="col">Dalang</th>
-            <th scope="col">Virtual tabletops<br />(Roll20, Foundry)</th>
-            <th scope="col">Worldbuilding wikis<br />(World Anvil, Kanka)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Connected campaign prep</th>
-            <td class="dalang">Core</td>
-            <td>Limited</td>
-            <td>Deep</td>
-          </tr>
-          <tr>
-            <th scope="row">Live battle map</th>
-            <td class="dalang">Yes, light</td>
-            <td>Yes, full</td>
-            <td>No</td>
-          </tr>
-          <tr>
-            <th scope="row">Character sheets and rules automation</th>
-            <td class="dalang">No</td>
-            <td>Yes</td>
-            <td>No</td>
-          </tr>
-          <tr>
-            <th scope="row">One-link player view, no sign-in</th>
-            <td class="dalang">Yes</td>
-            <td>Players join the tabletop</td>
-            <td>Shared wiki pages</td>
-          </tr>
-          <tr>
-            <th scope="row">Works fully offline</th>
-            <td class="dalang">Yes (desktop)</td>
-            <td>Mostly no</td>
-            <td>No</td>
-          </tr>
-          <tr>
-            <th scope="row">Price</th>
-            <td class="dalang">Free</td>
-            <td>Free tier + subscription, or one-time</td>
-            <td>Free tier + subscription</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="compare-cta"><a href="https://guide.dalang.page/compare.html">Full comparison: Dalang vs Roll20, Foundry VTT, World Anvil, Kanka, and Owlbear Rodeo &rarr;</a></p>
-  </section>
-
-  <section>
-    <h2>The Dalang Web free plan</h2>
-    <p class="lede">Dalang Desktop has no limits. These caps apply only to the browser version during the beta.</p>
-    <div class="split">
-      <div class="box">
-        <h3>What the free plan includes</h3>
-        <ul class="plain">
-          <li>2 campaigns</li>
-          <li>Per campaign: 40 NPCs, 25 locations, 40 jobs, 8 players, 250 log entries</li>
-          <li>25 homebrew entries, 1 saved adventure</li>
-          <li>Every feature. Nothing is locked behind a payment.</li>
-        </ul>
+  <section id="editions" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Desktop or browser</h2>
+        <p class="lede">Both build the same campaign in the same file format. Start with either, and move campaigns between them in both directions.</p>
       </div>
-      <div class="box">
-        <h3>What "beta" means here</h3>
-        <p>Dalang Web is new and still settling in. Your campaigns are looked after, and you can export a full copy any time from Campaign Settings, so it is worth keeping your own backup while the beta runs. Plans with higher limits are planned for later.</p>
+      <div class="editions">
+        <div class="edition edition-featured">
+          <div class="edition-name">
+            <img class="edition-logo" src="dalang-web.svg" alt="Dalang Web" width="348" height="189" />
+            <span class="beta">Public beta</span>
+          </div>
+          <p class="edition-desc">The browser version. Nothing to install: create a free account and start in under a minute. Your campaigns are saved to your account, so you can prep from any computer and share one stable live link with your players.</p>
+          <ul class="edition-points">
+            <li>Nothing to install, runs in any modern browser</li>
+            <li>Campaigns saved to your account across devices</li>
+            <li>Hosted read-only Player View link with QR code</li>
+          </ul>
+          <a class="cta-button-primary" href="https://app.dalang.page">Create a free account</a>
+          <p class="edition-note">Free during the beta.</p>
+        </div>
+        <div class="edition">
+          <div class="edition-name">
+            <img class="edition-logo" src="dalang-desktop.svg" alt="Dalang Desktop" width="348" height="189" />
+            <span class="beta">Offline-first</span>
+          </div>
+          <p class="edition-desc">Where Dalang started, and still the core version. Runs on your Windows machine with no account and no limits, keeps everything in a local file, and works with no internet at all.</p>
+          <ul class="edition-points">
+            <li>No account, no caps, no internet required</li>
+            <li>Everything stored in one local file</li>
+            <li>Export and import freely with Dalang Web</li>
+          </ul>
+          <a class="itch-button" href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">
+            <img src="itchio-icon.png" alt="" width="20" height="20" />
+            Get Dalang on itch.io
+          </a>
+          <p class="edition-note">Free, pay what you want.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="faq">
-    <h2>Questions</h2>
-    <div class="faq">
-      <details>
-        <summary>Is Dalang Web free?</summary>
-        <p>Yes. Every feature is free while Dalang Web is in beta, nothing is locked behind a payment. The free plan covers 2 campaigns, with per-campaign limits of 40 NPCs, 25 locations, 40 jobs, 8 players, and 250 log entries. Plans with higher limits are planned for later.</p>
-      </details>
-      <details>
-        <summary>Does Dalang Web run entirely in the browser?</summary>
-        <p>Yes. There is nothing to install. You sign in and your campaigns are saved to your account, so you can open them from any browser.</p>
-      </details>
-      <details>
-        <summary>Do my players need an account?</summary>
-        <p>No. You generate one read-only link and share it wherever your group talks. Players open it in any browser with no sign-in.</p>
-      </details>
-      <details>
-        <summary>Can players see my DM notes?</summary>
-        <p>No. The player view shows the current location, the active jobs, who is present, and during a fight the battle map, dice rolls, and your pings. It never shows your DM notes, secrets, encounters, or treasure.</p>
-      </details>
-      <details>
-        <summary>Is Dalang a virtual tabletop (VTT)?</summary>
-        <p>Not exactly. Dalang is mainly a campaign prep and session tool. It does include a live battle map with tokens, initiative, and fog of war for running combat, but the focus is preparing and running the whole campaign, not just tactical maps.</p>
-      </details>
-      <details>
-        <summary>What D&amp;D rules does it use?</summary>
-        <p>The built-in compendium covers the System Reference Document, both the 5.1 (2014) and 5.2 (2024) releases, and you can add your own homebrew monsters, magic items, and equipment.</p>
-      </details>
-      <details>
-        <summary>Is there a desktop version of Dalang?</summary>
-        <p>Yes. Dalang started as a Windows desktop app and still is one, with no account, no limits, and no internet needed. Dalang Web is the newer browser version. Get the desktop app on <a href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">itch.io</a>, or see every version on the <a href="https://guide.dalang.page/download.html">Download page</a>.</p>
-      </details>
-      <details>
-        <summary>Can I move a campaign between Dalang Web and the desktop app?</summary>
-        <p>Yes, in both directions. Export a whole campaign to a file from Campaign Settings and open it in the other version. Nothing is lost either way. To move a campaign from the desktop app onto the web, update Dalang Desktop to 1.3.0 first: that is the tested path and the version that carries the campaign's card image across. Images you added from a file on your own computer do not transfer, since Dalang Web uses hosted image links only.</p>
-      </details>
+  <section id="different" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How Dalang is different</h2>
+        <p class="lede">Most D&amp;D tools are either a virtual tabletop or a worldbuilding wiki. Dalang sits between them: connected prep, a light live battle map, and a one-link player view, local-first and free.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-mini">
+          <colgroup>
+            <col class="col-label" />
+            <col class="col-tool" />
+            <col class="col-tool" />
+            <col class="col-tool" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">&nbsp;</th>
+              <th scope="col" class="col-dalang">Dalang</th>
+              <th scope="col">Virtual tabletops<br />(Roll20, Foundry)</th>
+              <th scope="col">Worldbuilding wikis<br />(World Anvil, Kanka)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Connected campaign prep</th>
+              <td class="dalang">Core</td>
+              <td>Limited</td>
+              <td>Deep</td>
+            </tr>
+            <tr>
+              <th scope="row">Live battle map</th>
+              <td class="dalang">Yes, light</td>
+              <td>Yes, full</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Character sheets &amp; rules automation</th>
+              <td class="dalang">No</td>
+              <td>Yes</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">One-link player view, no sign-in</th>
+              <td class="dalang">Yes</td>
+              <td>Players join the tabletop</td>
+              <td>Shared wiki pages</td>
+            </tr>
+            <tr>
+              <th scope="row">Works fully offline</th>
+              <td class="dalang">Yes (desktop)</td>
+              <td>Mostly no</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Price</th>
+              <td class="dalang">Free</td>
+              <td>Free tier + subscription, or one-time</td>
+              <td>Free tier + subscription</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-cta"><a href="https://guide.dalang.page/compare.html">Full comparison: Dalang vs Roll20, Foundry VTT, World Anvil, Kanka, and Owlbear Rodeo &rarr;</a></p>
     </div>
   </section>
 
-  <section class="close">
-    <h2>Start a campaign</h2>
-    <p class="lede">Spin up your first campaign and see if it fits how you run a game. Try it in the browser now, or get the desktop app.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://app.dalang.page">Try Dalang Web, free</a>
-      <a class="btn btn-secondary" href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">Get Dalang Desktop</a>
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The Dalang Web free plan</h2>
+        <p class="lede">Dalang Desktop has no limits. These caps apply only to the browser version during the beta.</p>
+      </div>
+      <div class="split">
+        <div class="box">
+          <h3>What the free plan includes</h3>
+          <div class="cap-grid">
+            <div class="cap-stat"><strong>2</strong><span>Campaigns</span></div>
+            <div class="cap-stat"><strong>40</strong><span>NPCs / campaign</span></div>
+            <div class="cap-stat"><strong>25</strong><span>Locations / campaign</span></div>
+            <div class="cap-stat"><strong>40</strong><span>Jobs / campaign</span></div>
+            <div class="cap-stat"><strong>8</strong><span>Players / campaign</span></div>
+            <div class="cap-stat"><strong>250</strong><span>Log entries</span></div>
+          </div>
+          <ul class="plain">
+            <li>25 homebrew entries and 1 saved adventure</li>
+            <li>Every feature included, nothing locked behind a payment</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>What "beta" means here</h3>
+          <p>Dalang Web is new and still settling in. Your campaigns are looked after, and you can export a full copy any time from Campaign Settings, so it is worth keeping your own backup while the beta runs. Plans with higher limits are planned for later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is Dalang Web free?</summary>
+          <p>Yes. Every feature is free while Dalang Web is in beta, nothing is locked behind a payment. The free plan covers 2 campaigns, with per-campaign limits of 40 NPCs, 25 locations, 40 jobs, 8 players, and 250 log entries. Plans with higher limits are planned for later.</p>
+        </details>
+        <details>
+          <summary>Does Dalang Web run entirely in the browser?</summary>
+          <p>Yes. There is nothing to install. You sign in and your campaigns are saved to your account, so you can open them from any browser.</p>
+        </details>
+        <details>
+          <summary>Do my players need an account?</summary>
+          <p>No. You generate one read-only link and share it wherever your group talks. Players open it in any browser with no sign-in.</p>
+        </details>
+        <details>
+          <summary>Can players see my DM notes?</summary>
+          <p>No. The player view shows the current location, the active jobs, who is present, and during a fight the battle map, dice rolls, and your pings. It never shows your DM notes, secrets, encounters, or treasure.</p>
+        </details>
+        <details>
+          <summary>Is Dalang a virtual tabletop (VTT)?</summary>
+          <p>Not exactly. Dalang is mainly a campaign prep and session tool. It does include a live battle map with tokens, initiative, and fog of war for running combat, but the focus is preparing and running the whole campaign, not just tactical maps.</p>
+        </details>
+        <details>
+          <summary>What D&amp;D rules does it use?</summary>
+          <p>The built-in compendium covers the System Reference Document, both the 5.1 (2014) and 5.2 (2024) releases, and you can add your own homebrew monsters, magic items, and equipment.</p>
+        </details>
+        <details>
+          <summary>Is there a desktop version of Dalang?</summary>
+          <p>Yes. Dalang started as a Windows desktop app and still is one, with no account, no limits, and no internet needed. Dalang Web is the newer browser version. Get the desktop app on <a href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">itch.io</a>, or see every version on the <a href="https://guide.dalang.page/download.html">Download page</a>.</p>
+        </details>
+        <details>
+          <summary>Can I move a campaign between Dalang Web and the desktop app?</summary>
+          <p>Yes, in both directions. Export a whole campaign to a file from Campaign Settings and open it in the other version. Nothing is lost either way. To move a campaign from the desktop app onto the web, update Dalang Desktop to 1.3.0 first: that is the tested path and the version that carries the campaign's card image across. Images you added from a file on your own computer do not transfer, since Dalang Web uses hosted image links only.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Start a campaign</h2>
+        <p class="lede">Spin up your first campaign and see if it fits how you run a game. Try it in the browser now, or get the desktop app.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://app.dalang.page">Create a free account</a>
+        <a class="btn btn-secondary" href="https://bukanpawkemon.itch.io/dalang-campaign-dashboard">Get Dalang Desktop</a>
+      </div>
     </div>
   </section>
 
   <footer>
-    Dalang
-    &middot; <a href="https://app.dalang.page">Dalang Web</a>
-    &middot; <a href="https://guide.dalang.page/">Guide</a>
-    &middot; <a href="https://guide.dalang.page/faq.html">FAQ</a>
-    &middot; <a href="https://guide.dalang.page/compare.html">How it compares</a>
-    &middot; <a href="https://guide.dalang.page/legal.html">Legal &amp; Privacy</a>
-    &middot; <a href="https://discord.gg/Q7CKz9Sbw">Discord</a>
-    &middot; <a href="https://github.com/BukanPawkemon/Campaign-Dashboard">GitHub</a>
+    <div class="wrap">
+      <div class="footer-links">
+        <span>Dalang</span>
+        <a href="https://app.dalang.page">Dalang Web</a>
+        <a href="https://guide.dalang.page/">Guide</a>
+        <a href="https://guide.dalang.page/faq.html">FAQ</a>
+        <a href="https://guide.dalang.page/compare.html">How it compares</a>
+        <a href="https://guide.dalang.page/legal.html">Legal &amp; Privacy</a>
+        <a href="https://discord.gg/Q7CKz9Sbw">Discord</a>
+        <a href="https://github.com/BukanPawkemon/Campaign-Dashboard">GitHub</a>
+      </div>
+      <p class="footer-copyright">&copy; 2026 Dalang. All rights reserved.</p>
+    </div>
   </footer>
 
-</div>
+  <script src="main.js" defer></script>
+
 </body>
 </html>

@@ -15,6 +15,7 @@
 <title>Dalang - Campaign Dashboard, D&D Campaign Prep &amp; Session Manager</title>
 <meta name="description" content="Dalang is a D&D campaign manager and session tool for Dungeon Masters. The full user guide: prep, running a live session, the player link, and more." />
 <link rel="canonical" href="https://guide.dalang.page/" />
+<link rel="alternate" type="text/plain" href="https://guide.dalang.page/llms.txt" title="Dalang Guide LLM Index" />
 <link rel="icon" type="image/png" href="favicon.png" />
 
 <meta property="og:type" content="website" />
@@ -76,10 +77,22 @@
     {
       "@type": "WebSite",
       "@id": "https://guide.dalang.page/#website",
-      "name": "Dalang Campaign Dashboard User Guide",
+      "name": "Dalang User Guide & Wiki",
       "url": "https://guide.dalang.page/",
       "inLanguage": "en",
-      "publisher": { "@id": "https://dalang.page/#org" }
+      "publisher": { "@id": "https://dalang.page/#org" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://guide.dalang.page/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Dalang", "item": "https://dalang.page/" },
+        { "@type": "ListItem", "position": 2, "name": "User Guide", "item": "https://guide.dalang.page/" }
+      ]
     }
   ]
 }
@@ -87,7 +100,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Spectral:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -108,7 +121,11 @@
   </site-nav>
 
   <main>
-    <h1 class="title home-hero"><img src="images/dalang-logo.svg" alt="Dalang - Campaign Dashboard" /></h1>
+    <div class="home-hero-wrap">
+      <div class="home-hero-crest"><img src="images/dalang-logo.svg" alt="Dalang - Campaign Dashboard" /></div>
+      <h1 class="home-hero-title">Dalang User Guide &amp; Wiki</h1>
+      <p class="home-hero-eyebrow">Prep &middot; Live Table &middot; Player View</p>
+    </div>
 
     <p class="lede">Dalang - Campaign Dashboard is a tool for prepping and running a D&amp;D campaign: writing the world and house rules, prepping locations and NPCs and jobs, running the actual session with a live battle map, and keeping a permanent record of what happened afterward. The live-session tools, the battle map and the Player Window, are built for playing in person or on a call, and it works just as well for async play / Play by Post. It comes two ways, and a campaign moves between them freely:</p>
 
@@ -146,9 +163,10 @@
     <section id="whats-new">
       <h2>What's new</h2>
 
-      <h3>v1.4.0</h3>
+      <h3>v1.4.0 <span class="changelog-badge">Latest</span></h3>
       <p>The headline is a full revamp of the DM's encounter map, the screen you spend most of a session looking at. Everything below applies to both Dalang Desktop and Dalang Web.</p>
 
+      <div class="changelog-card">
       <h4>New features</h4>
       <ul>
         <li><strong>The encounter map is rebuilt around a fullscreen Live Run.</strong> Starting an encounter or exploration now opens the battle map straight to full screen, no scaffolded layout to click through first. A command bar across the bottom holds five tools, <strong>Move, Fog, Point, Draw, and Intel</strong>, each with its own options in a strip above it. The turn order expands into a full <strong>Initiative tray</strong> for editing HP, conditions, and hide-from-players per combatant. <strong>Ctrl+K</strong> opens a palette that jumps the camera to any combatant or runs a session command. A DM-controlled <strong>turn timer</strong> and a draggable <strong>Combat Log</strong> tray round it out. See <a href="running-a-session.html">Running a Live Session</a>.
@@ -192,9 +210,11 @@
         <li>The Dalang Web Terms of Use now list what content is not allowed and explain how to report content or ask for a takedown. See <a href="legal.html#dalang-web">Legal &amp; Sources</a>.</li>
         <li>The sign-up checkbox now also confirms you are at least 13, and the public player view has a small "Report content" link.</li>
       </ul>
+      </div>
 
-      <h3>v1.3.0</h3>
-
+      <details class="changelog-item">
+        <summary>v1.3.0: Dalang Web beta, Player Window lock &amp; fullscreen</summary>
+        <div class="changelog-body">
       <h4>New features</h4>
       <ul>
         <li><strong>Dalang Web</strong>, a browser version of Dalang at <a href="https://dalang.page/">dalang.page</a>, now in public beta. Make a free account and your campaigns sync to it, so you can prep from any computer and run a session without installing anything. Dalang Desktop is unchanged and still works fully offline. See <a href="dalang-web.html">Using Dalang Web</a>.</li>
@@ -214,9 +234,12 @@
         <li>Image URL fields fall back to the placeholder icon when a URL doesn't load, instead of a blank box.</li>
         <li>App fonts are bundled with the app instead of loaded from Google's font CDN, no network call to Google at startup.</li>
       </ul>
+        </div>
+      </details>
 
-      <h3>v1.2.0</h3>
-
+      <details class="changelog-item">
+        <summary>v1.2.0: Physical-scale map printing, Player Guide export &amp; 2024 SRD</summary>
+        <div class="changelog-body">
       <h4>New features</h4>
       <ul>
         <li>Print your map for an offline session, no laptop needed at the table. Maps now export at true physical scale, 1 grid square = 1 inch, straight from the calibration you already did. Pick a paper size, position the page overlay, export a ready-to-print PDF. See <a href="maps.html">Setting Up a Map</a>.
@@ -254,6 +277,8 @@
         <li>Popups no longer close if you start a text selection inside one and release the mouse outside it.</li>
         <li>The main window can no longer be resized down to a broken, unusably small size.</li>
       </ul>
+        </div>
+      </details>
 
       <p><a href="download.html">See the full version history &rarr;</a></p>
     </section>

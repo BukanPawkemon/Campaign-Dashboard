@@ -13,6 +13,7 @@
 <title>Player Guide - Dalang, Campaign Dashboard User Guide</title>
 <meta name="description" content="Export a standalone HTML or PDF guide players can browse themselves, with exactly the Story, Locations, NPCs, and Quests content you choose." />
 <link rel="canonical" href="https://guide.dalang.page/player-guide.html" />
+<link rel="alternate" type="text/plain" href="https://guide.dalang.page/llms.txt" title="Dalang Guide LLM Index" />
 <link rel="icon" type="image/png" href="favicon.png" />
 
 <meta property="og:type" content="website" />
@@ -31,7 +32,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Spectral:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,6 +61,26 @@
 }
 </script>
 <link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "User Guide",
+      "item": "https://guide.dalang.page/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Player Guide",
+      "item": "https://guide.dalang.page/player-guide.html"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="layout">
@@ -80,7 +101,11 @@
 
   <main>
     <h1 class="title">Player Guide</h1>
-    <p class="subtitle">Settings &middot; Player Guide</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">User Guide</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span><a href="index.html#guide">Settings</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span><span class="breadcrumb-current">Player Guide</span>
+    </nav>
 
     <p>A standalone file your players can browse themselves, no app install needed. You pick exactly what goes in: which Story sections, which Locations, which NPCs, which Quests. Nothing else is ever included, DM Notes, Encounters, Treasure, Maps, and an NPC's Goal/Secret aren't gated behind a toggle, this export simply doesn't know those fields exist.</p>
 

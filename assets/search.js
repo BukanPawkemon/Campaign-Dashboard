@@ -439,11 +439,12 @@
       }
     });
 
-    document.querySelectorAll("[data-guide-search]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-guide-search]") : null;
+      if (btn) {
         e.preventDefault();
         open();
-      });
+      }
     });
   }
 
@@ -453,10 +454,24 @@
     if (location.hash.length > 1) openDetailsFor(location.hash.slice(1));
   }
 
+  function openSearchFromQuery() {
+    try {
+      var q = new URLSearchParams(location.search).get("q");
+      if (q && q.trim()) {
+        open();
+        input.value = q.trim();
+        update();
+      }
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
   function init() {
     buildOverlay();
     wireShortcuts();
     openDetailsFromHash();
+    openSearchFromQuery();
     window.addEventListener("hashchange", openDetailsFromHash);
 
     // Warm the index once per visit, a few seconds after the first page
